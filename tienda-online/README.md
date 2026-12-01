@@ -104,17 +104,18 @@ El documento completo del modelo está en [`docs/modelo_entidad_relacion.docx`](
 
 **Requisitos:** MariaDB 10.4+ o MySQL 8+ (probado con MariaDB 10.4.32 en XAMPP).
 
+El script `sql/tienda_online.sql` crea la base de datos `tienda_online`, las tablas y los datos de ejemplo. No hace falta crear nada antes.
+
 ### Opción A — phpMyAdmin
 
-1. Abre phpMyAdmin y crea una base de datos llamada `tienda_online` con cotejamiento `utf8mb4_spanish_ci`.
-2. Selecciónala y ve a la pestaña **Importar**.
+1. Abre phpMyAdmin.
+2. Ve a la pestaña **Importar**.
 3. Elige el archivo `sql/tienda_online.sql` y pulsa **Continuar**.
 
 ### Opción B — Línea de comandos
 
 ```bash
-mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS tienda_online CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;"
-mysql -u root -p tienda_online < sql/tienda_online.sql
+mysql -u root -p < sql/tienda_online.sql
 ```
 
 ## 🔍 Consultas de ejemplo
