@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Modelo entidad-relación: tienda online</title>
+<desc id="desc">Diagrama con Cliente, Pedido, Producto y Detalle_pedido. Un cliente realiza varios pedidos; cada pedido tiene varios detalles, y cada producto puede aparecer en varios detalles.</desc>
+<defs>
+  <style>
+    .bg{fill:#f8fafc}.title{font:700 38px Arial,sans-serif;fill:#172554}.subtitle{font:18px Arial,sans-serif;fill:#475569}
+    .card{fill:#fff;stroke:#334155;stroke-width:2;rx:14}.head{fill:#dbeafe}.head2{fill:#ede9fe}
+    .entity{font:700 22px Arial,sans-serif;fill:#172554}.field{font:18px Arial,sans-serif;fill:#1e293b}.key{font-weight:700;fill:#7c3aed}
+    .line{stroke:#475569;stroke-width:3;fill:none}.lbl{font:700 16px Arial,sans-serif;fill:#0f172a}.rel{font:700 15px Arial,sans-serif;fill:#475569}
+    .note{font:16px Arial,sans-serif;fill:#334155}.badge{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1.5;rx:9}
+  </style>
+</defs>
+<rect class="bg" width="1600" height="1000"/>
+<text class="title" x="800" y="64" text-anchor="middle">Modelo entidad-relación · Tienda online</text>
+<!-- Cliente -->
+<rect class="card" x="80" y="210" width="330" height="320"/>
+<path class="head" d="M94 210h302a14 14 0 0 1 14 14v52H80v-52a14 14 0 0 1 14-14z"/>
+<text class="entity" x="245" y="250" text-anchor="middle">CLIENTE</text>
+<text class="field key" x="112" y="310">PK</text><text class="field" x="164" y="310">id_cliente</text>
+<text class="field" x="112" y="350">nombre</text><text class="field" x="112" y="390">apellidos</text>
+<text class="field" x="112" y="430">email</text><text class="field" x="112" y="470">direccion</text><text class="field" x="112" y="510">telefono</text>
+<!-- Pedido -->
+<rect class="card" x="635" y="210" width="350" height="320"/>
+<path class="head" d="M649 210h322a14 14 0 0 1 14 14v52H635v-52a14 14 0 0 1 14-14z"/>
+<text class="entity" x="810" y="250" text-anchor="middle">PEDIDO</text>
+<text class="field key" x="670" y="315">PK</text><text class="field" x="722" y="315">id_pedido</text>
+<text class="field" x="670" y="360">fecha_pedido</text><text class="field" x="670" y="405">estado_pedido</text>
+<text class="field key" x="670" y="465">FK</text><text class="field" x="722" y="465">id_cliente</text>
+<!-- Detalle -->
+<rect class="card" x="1150" y="210" width="370" height="320"/>
+<path class="head2" d="M1164 210h342a14 14 0 0 1 14 14v52h-370v-52a14 14 0 0 1 14-14z"/>
+<text class="entity" x="1335" y="250" text-anchor="middle">DETALLE_PEDIDO</text>
+<text class="field key" x="1185" y="315">PK, FK</text><text class="field" x="1280" y="315">id_pedido</text>
+<text class="field key" x="1185" y="360">PK, FK</text><text class="field" x="1280" y="360">id_producto</text>
+<text class="field" x="1185" y="420">cantidad_producto</text><text class="field" x="1185" y="465">precio_unitario</text>
+<!-- Producto -->
+<rect class="card" x="635" y="650" width="350" height="280"/>
+<path class="head" d="M649 650h322a14 14 0 0 1 14 14v52H635v-52a14 14 0 0 1 14-14z"/>
+<text class="entity" x="810" y="690" text-anchor="middle">PRODUCTO</text>
+<text class="field key" x="670" y="755">PK</text><text class="field" x="722" y="755">id_producto</text>
+<text class="field" x="670" y="795">nombre_producto</text><text class="field" x="670" y="835">precio</text>
+<text class="field" x="670" y="875">descripcion</text><text class="field" x="670" y="915">stock</text>
+<!-- Cliente 1:N Pedido -->
+<path class="line" d="M410 370H635"/>
+<text class="lbl" x="430" y="352">1</text><text class="lbl" x="610" y="352">N</text>
+<text class="rel" x="522" y="400" text-anchor="middle">REALIZA</text>
+<!-- Pedido 1:N detalle -->
+<path class="line" d="M985 370H1150"/>
+<text class="lbl" x="1000" y="352">1</text><text class="lbl" x="1125" y="352">N</text>
+<text class="rel" x="1068" y="400" text-anchor="middle">TIENE</text>
+<!-- Producto 1:N detalle (right-angle path) -->
+<path class="line" d="M985 790H1080V500H1150"/>
+<text class="lbl" x="1000" y="770">1</text><text class="lbl" x="1125" y="525">N</text>
+<text class="rel" x="1094" y="660" transform="rotate(-90 1094 660)" text-anchor="middle">APARECE EN</text>
+<!-- Key explanation -->
+<rect class="badge" x="80" y="600" width="430" height="205"/>
+<text class="entity" x="110" y="642" style="font-size:18px">Cómo leer las claves</text>
+<text class="note" x="110" y="680">PK = clave primaria · FK = clave foránea</text>
+<text class="note" x="110" y="718">En DETALLE_PEDIDO, la PK es compuesta:</text>
+<text class="note" x="110" y="752">(id_pedido, id_producto).</text>
+<text class="note" x="110" y="790">Cada fila representa un producto de un pedido.</text>
+</svg>
